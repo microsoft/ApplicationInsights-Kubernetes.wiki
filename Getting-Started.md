@@ -2,7 +2,7 @@
 
 ![Logging Model](https://kubernetes.io/images/docs/user-guide/logging/logging-from-application.png)
 
-We use the model from: [Exposing logs directly from the application](https://kubernetes.io/docs/concepts/cluster-administration/logging/)
+We use the model from: [Exposing logs directly from the application](https://kubernetes.io/docs/concepts/cluster-administration/logging/).
 
 # Walkthrough
 The following instructions are subject to be changed.
