@@ -23,15 +23,24 @@ Build an ASP.NET Core application that sends diagnostics data, including Kuberne
     //TODO: Add the nuget package when its published
 ```
 
-4. Enable dependency collector in Configure() method of Startup.cs:
+4. Enable dependency collector in Configure() method of Startup.cs, we will remove the requirement for this later:
 
 ```csharp
     public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
     {
         loggerFactory.AddConsole(Configuration.GetSection("Logging"));
-        loggerFactory.AddDebug();
-        app.UseMvc();
-	new DependencyTrackingTelemetryModule().Initialize(TelemetryConfiguration.Active); 
+        // ...
+        // Append the following line of code.
+	new DependencyTrackingTelemetryModule().Initialize(TelemetryConfiguration.Active);
     }
 ```
 
+5. Enable K8s telemetry initializer in ConfigureService() method:
+```
+        public void ConfigureServices(IServiceCollection services)
+        {
+            // ...
+            // Enable K8s
+            services.EnableK8s();
+        }
+```
