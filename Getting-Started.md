@@ -37,10 +37,10 @@ Build an ASP.NET Core application that sends diagnostics data, including Kuberne
 
 5. Enable K8s telemetry initializer in ConfigureService() method:
 ```
-        public void ConfigureServices(IServiceCollection services)
-        {
-            // ...
-            // Enable K8s
-            services.EnableK8s();
-        }
+    public void ConfigureServices(IServiceCollection services)
+    {
+        // ...
+        // Enable K8s
+        services.EnableK8s();
+    }
 ```
