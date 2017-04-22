@@ -83,7 +83,7 @@ spec:
   template:
     metadata:
       labels:
-        app: webapi
+        app: webapp
     spec:
       containers:
         - name: k8s-web
@@ -94,3 +94,23 @@ spec:
 ```
 _Note: port 443 has been open for SSL connection to Application Insights server._
 
+Once the deployment succeeded, we can expose it as a service to make it public:
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp-service
+  annotations:
+    service.beta.kubernetes.io/external-traffic: OnlyLocal
+spec:
+  ports:
+    - name: http-port
+      port: 80
+      targetPort: 80
+    - name: https-port
+      port: 443
+      targetPort: 443
+  selector:
+    app: webapp
+  type: LoadBalancer
+```
