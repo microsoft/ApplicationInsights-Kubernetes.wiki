@@ -2,6 +2,7 @@ This is a draft page for how to enable logging for ApplicationInsights.Kubernete
 
 Short-hands: configure the console logging to the level of Debug while setting up the WebHost like this:
 ```csharp
+    using Microsoft.Extensions.Logging;
     public class Program
     {
         public static void Main(string[] args)
@@ -9,6 +10,7 @@ Short-hands: configure the console logging to the level of Debug while setting u
             var host = new WebHostBuilder()
                 .UseKestrel()
                 .UseContentRoot(Directory.GetCurrentDirectory())
+                // The following line adds a console output for logs >= LogLevel.Debug
                 .ConfigureLogging(f => f.AddConsole(LogLevel.Debug))
                 .UseIISIntegration()
                 .UseStartup<Startup>()
