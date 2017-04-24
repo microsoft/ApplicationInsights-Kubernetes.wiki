@@ -26,6 +26,14 @@ Build an ASP.NET Core application that sends diagnostics data, including Kuberne
     //TODO: Add the nuget package when its published
 ```
 
+_Note: There apparently a bug in Visual Studio 2017 that you may need to close and then reopen the solution before intellisense works for the newly added nuget packages._
+
+And add a using to the namespace if it is not there yet:
+
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+```
+
 4. Enable dependency collector in Configure() method of Startup.cs, we will remove the requirement for this later:
 
 ```csharp
@@ -114,3 +122,6 @@ spec:
     app: webapp
   type: LoadBalancer
 ```
+
+And there you go.
+Please feel free to feed us back! Your messages are always welcome!
