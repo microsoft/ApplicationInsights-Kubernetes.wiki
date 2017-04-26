@@ -16,10 +16,12 @@ Build an ASP.NET Core application that sends diagnostics data, including Kuberne
 ### Build the application
 1. Follow [the instruction here](https://github.com/Microsoft/ApplicationInsights-aspnetcore/wiki/Getting-Started-with-Application-Insights-for-ASP.NET-Core) to create a ASP.NET Core application, with Application Insights enabled.
 
-2. Add to nuget package: Microsoft.ApplicationInsights.DependencyCollector, you will need 2.4.0-beta1 or newer:
+2. Add to nuget package: Microsoft.ApplicationInsights.DependencyCollector, you will need **2.4.0-beta1** or newer:
 ```
     PM> Install-Package Microsoft.ApplicationInsights.DependencyCollector -Version 2.4.0-beta1 -Pre
 ```
+Find the latest package on [nuget.org](https://www.nuget.org/packages/Microsoft.ApplicationInsights.DependencyCollector/).
+
 3. Add to nuget package: Microsoft.ApplicationInsights.AspNetCore.Kubernetes
 
 ```
