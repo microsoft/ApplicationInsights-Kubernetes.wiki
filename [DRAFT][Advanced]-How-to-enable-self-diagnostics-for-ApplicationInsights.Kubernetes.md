@@ -1,6 +1,7 @@
 This is a draft page for how to enable logging for ApplicationInsights.Kubernetes in ASP.NET Core application.
 
 # Enable self-diagnostics
+We understand ApplicationInsights.Kubernetes is far from perfect. Enabling self-diagnostics will help find issues easier. Please feel free to open [issues](https://github.com/Microsoft/ApplicationInsights-Kubernetes/issues) and we will be glad to look into them.
 
 To enable self-diagnostics, configure the console logging to the level of Debug while setting up the WebHost like this:
 ```csharp
@@ -30,7 +31,9 @@ When self-diagnostics is enabled, you will see logging being written into the po
 
 Or you can fetch the log by calling `kubectl logs <PodName> [ContainerName]`. For example:
 ```
-kubectl logs saars-u-service-20450933-b61w2 saars-webapi
+kubectl logs x-u-service-20450933-b61w2 x-webapi
 ```
+A similar log shall be output to the terminal.
 
+# What happened when self-diagnostics is enabled
 // TODO: Add details on why it needs to be done here.
