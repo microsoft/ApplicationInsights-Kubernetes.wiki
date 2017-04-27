@@ -38,6 +38,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 4. Enable dependency collector in Configure() method of Startup.cs, we will remove the requirement for this later:
 
+    _Do **NOT** do this step if you are using Microsoft.ApplicationInsights.DependencyCollector **2.4.0-beta2 and above**. It is integrated into the SDK code._
+
 ```csharp
     public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
     {
