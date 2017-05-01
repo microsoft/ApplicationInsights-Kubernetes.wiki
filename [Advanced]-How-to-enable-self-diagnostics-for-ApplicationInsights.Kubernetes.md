@@ -36,4 +36,34 @@ kubectl logs x-u-service-20450933-b61w2 x-webapi
 A similar log shall be output to the terminal.
 
 # What happened when self-diagnostics is enabled
-// TODO: Add details on why it needs to be done here.
+### Gets the ILoggerFactory
+Firstly, `WebHostBuilder.ConfigureLogging(f => f.AddConsole(LogLevel.Trace))` is called, the Console output will be added as providers to `ILoggerFactory`. Secondly, `services.EnableK8s()` is called to initialize the ApplicationInsights.Kubernetes.
+
+In that second step, ApplicationInsights.Kubernetes will fetch the existing ILoggerFactory:
+```csharp
+        public static IServiceCollection EnableK8s(this IServiceCollection services, TimeSpan? timeout = null)
+        {
+            // ...
+            // Fetch the logger factory
+            ILoggerFactory loggerFactory = (ILoggerFactory)services.FirstOrDefault(
+                s => s.ServiceType == typeof(ILoggerFactory))?.ImplementationInstance;
+        }
+```
+### Create ILogger using the ILoggerFactory
+Now that ApplicaitonInsights.Kubernetes has a handle on the `loggerFactory`, it is easy to infer that we use `loggerFactory` to create ILogger objects:
+```csharp
+ILogger logger = loggerFactory?.CreateLogger("K8sEnvInitializer");
+```
+or
+```csharp
+ILogger logger = loggerFactory?.CreateLogger<K8sEnvironment>();
+```
+### Consume ILogger:
+ILogger provides methods to log messages in different levels:
+```csharp
+logger?.LogDebug(Invariant($"Getting container status of container-id: {settings.ContainerId}"));
+```
+or
+```csharp
+logger?.LogError(Invariant($"Kubernetes info is not available within given time of {timeout.TotalMilliseconds} ms."));
+```
