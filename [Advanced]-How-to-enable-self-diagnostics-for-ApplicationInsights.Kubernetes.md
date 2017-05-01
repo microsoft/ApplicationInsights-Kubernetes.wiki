@@ -67,3 +67,14 @@ or
 ```csharp
 logger?.LogError(Invariant($"Kubernetes info is not available within given time of {timeout.TotalMilliseconds} ms."));
 ```
+As you can pretty much tell now, there's no magic happening. These are how the self-diagnostics is enabled for ApplicationInsights.Kubernetes.
+
+### Caveats
+During the process of building up the self-diagnostics, there are several caveats we encountered. We put it down here, hoping it will help for trouble-shooting.
+* ILoggerFactory provider needs to be configured early
+
+There are 2 common places to configure providers for `ILoggerFactory`: In Main() method or in `Configure()` method of the `Startup` class. To have a complete logs for self-diagnostics, configure of the providers need to happen in Main() method. It would be too later otherwise.
+
+* Handle ILoggerFactory or ILogger is null within ApplicationInsights.Kubernetes
+
+To write code for ApplicationInsights.Kubernetes, remember there is no guarantee that ILoggerFactory will be provided and thus both ILoggerFactory and ILogger objects could be none. They are, in fact, supposed to be null most of the time when users are not interested in debugging into ApplicationInsights.Kubernetes.
