@@ -171,14 +171,7 @@ namespace Micrsooft.ApplicationInsights.Kubernetes.Example
 
             services.AddApplicationInsightsTelemetry(Configuration);
 
-            try
-            {
-                services.EnableK8s();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
+            services.EnableK8s();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
