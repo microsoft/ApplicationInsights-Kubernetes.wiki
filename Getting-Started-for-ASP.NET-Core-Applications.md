@@ -102,9 +102,7 @@ spec:
           image: aikubernetes/netcore-web:latest
           ports:
             - containerPort: 80
-            - containerPort: 443
 ```
-_Note: port 443 has been open for SSL connection to Application Insights server._
 
 Once the deployment succeeded, we can expose it as a service to make it public:
 ```yaml
@@ -119,9 +117,6 @@ spec:
     - name: http-port
       port: 80
       targetPort: 80
-    - name: https-port
-      port: 443
-      targetPort: 443
   selector:
     app: webapp
   type: LoadBalancer
