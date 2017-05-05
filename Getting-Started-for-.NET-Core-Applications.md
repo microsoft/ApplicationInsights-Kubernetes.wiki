@@ -52,7 +52,7 @@ namespace Microsoft.ApplicaitonInsights.Exmaples.NetCoreConsole
                 TelemetryClient client = new TelemetryClient(configuration);
 
                 // Enable kubernetes module
-                Microsoft.ApplicationInsights.Kubernetes.KubernetesModule.EnableK8s(configuration, loggerFactory);
+                Microsoft.ApplicationInsights.Kubernetes.KubernetesModule.EnableKubernetes(configuration, loggerFactory);
 
                 while (true)
                 {
