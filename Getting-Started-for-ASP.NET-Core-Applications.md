@@ -56,7 +56,7 @@ using Microsoft.Extensions.DependencyInjection;
     {
         // ...
         // Enable K8s
-        services.EnableK8s();
+        services.EnableKubernetes();
     }
 ```
 ### Build the container
@@ -174,7 +174,7 @@ namespace Micrsooft.ApplicationInsights.Kubernetes.Example
 
             services.AddApplicationInsightsTelemetry(Configuration);
 
-            services.EnableK8s();
+            services.EnableKubernetes();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
