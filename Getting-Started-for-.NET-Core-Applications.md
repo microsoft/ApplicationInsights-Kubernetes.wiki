@@ -47,21 +47,20 @@ namespace Microsoft.ApplicaitonInsights.Exmaples.NetCoreConsole
             }
 
             // Build the client using the iKey to send trace.
-            while (true)
+            using (TelemetryConfiguration configuration = new TelemetryConfiguration(iKey))
             {
-                using (TelemetryConfiguration configuration = new TelemetryConfiguration(iKey))
+                TelemetryClient client = new TelemetryClient(configuration);
+
+                // Enable kubernetes module
+                Microsoft.ApplicationInsights.Kubernetes.KubernetesModule.EnableK8s(configuration, loggerFactory);
+
+                while (true)
                 {
-                    TelemetryClient client = new TelemetryClient(configuration);
-
-                    // Enable kubernetes module
-                    Microsoft.ApplicationInsights.Kubernetes.KubernetesModule.EnableK8s(configuration, null);
-
                     // Send the trace
                     client.TrackTrace("Hello from AI SDK");
-
                     client.Flush();
+                    Thread.Sleep(30000);
                 }
-                Thread.Sleep(30000);
             }
         }
     }
