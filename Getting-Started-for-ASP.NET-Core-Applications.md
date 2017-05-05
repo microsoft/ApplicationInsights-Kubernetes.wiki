@@ -102,6 +102,9 @@ spec:
           image: aikubernetes/netcore-web:latest
           ports:
             - containerPort: 80
+          env:
+          - name: AI_KEY
+            value: 803abd4d-b27d-43f7-xxxx-whateverinyourkey
 ```
 
 Once the deployment succeeded, we can expose it as a service to make it public:
