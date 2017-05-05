@@ -37,11 +37,11 @@ A similar log shall be output to the terminal.
 
 # What happened when self-diagnostics is enabled
 ### Gets the ILoggerFactory
-Firstly, `WebHostBuilder.ConfigureLogging(f => f.AddConsole(LogLevel.Trace))` is called, the Console output will be added as providers to `ILoggerFactory`. Secondly, `services.EnableK8s()` is called to initialize the ApplicationInsights.Kubernetes.
+Firstly, `WebHostBuilder.ConfigureLogging(f => f.AddConsole(LogLevel.Trace))` is called, the Console output will be added as providers to `ILoggerFactory`. Secondly, `services.EnableKubernetes()` is called to initialize the ApplicationInsights.Kubernetes.
 
 In that second step, ApplicationInsights.Kubernetes will fetch the existing ILoggerFactory:
 ```csharp
-        public static IServiceCollection EnableK8s(this IServiceCollection services, TimeSpan? timeout = null)
+        public static IServiceCollection EnableKubernetes(this IServiceCollection services, TimeSpan? timeout = null)
         {
             // ...
             // Fetch the logger factory
