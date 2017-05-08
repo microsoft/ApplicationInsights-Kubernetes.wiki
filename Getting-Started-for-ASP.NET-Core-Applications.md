@@ -25,7 +25,7 @@ Find the latest package on [nuget.org](https://www.nuget.org/packages/Microsoft.
 3. Add to nuget package: Microsoft.ApplicationInsights.AspNetCore.Kubernetes
 
 ```
-    //TODO: Add the nuget package when its published
+    PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta1 -Pre
 ```
 
 _Note: There apparently a bug in Visual Studio 2017 that you may need to close and then reopen the solution before intellisense works for the newly added nuget packages._
