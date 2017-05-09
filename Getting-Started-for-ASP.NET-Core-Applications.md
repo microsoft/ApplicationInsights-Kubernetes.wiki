@@ -46,7 +46,7 @@ using Microsoft.Extensions.DependencyInjection;
     }
 ```
 ### Build the container
-For example, build the container using the following Dockerfile:
+For example, build the container. Use the following Dockerfile as an example:
 ```yaml
 # Use the standard Microsoft ASP.NET Core container
 FROM microsoft/aspnetcore
@@ -70,7 +70,7 @@ docker push aikubernetes/netcore-web
 
 ### Run the applications in Azure Container Service managed by Kubernetes
 1. Follow the instructions to create an Azure cluster and verify kubectl works properly: [Get started with a Kubernetes cluster in Container Service](https://docs.microsoft.com/en-us/azure/container-service/container-service-kubernetes-walkthrough).
-2. Create a kubernetes deployment using the following spec:
+2. Create a kubernetes deployment. Use the following spec as an exmaple:
 ```yaml
 apiVersion: extensions/v1beta1
 kind: Deployment
@@ -93,7 +93,7 @@ spec:
             value: 803abd4d-b27d-43f7-xxxx-whateverinyourkey
 ```
 
-Once the deployment succeeded, we can expose it as a service to make it public:
+Once the deployment succeeded, we can expose it as a service to make it public like this:
 ```yaml
 apiVersion: v1
 kind: Service
@@ -114,6 +114,7 @@ spec:
 And there you go.
 Please feel free to feed us back! Your messages are always welcome!
 
+### Appendix
 Here's an example code for **Startup** class:
 
 ```csharp
