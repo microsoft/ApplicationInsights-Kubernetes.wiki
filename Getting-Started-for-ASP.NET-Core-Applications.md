@@ -36,21 +36,7 @@ And add a using to the namespace if it is not there yet:
 using Microsoft.Extensions.DependencyInjection;
 ```
 
-4. Enable dependency collector in Configure() method of Startup.cs, we will remove the requirement for this later:
-
-    _Do **NOT** do this step if you are using Microsoft.ApplicationInsights.DependencyCollector **2.4.0-beta2 and above**. It is integrated into the SDK code._
-
-```csharp
-    public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
-    {
-        loggerFactory.AddConsole(Configuration.GetSection("Logging"));
-        // ...
-        // Append the following line of code.
-	new DependencyTrackingTelemetryModule().Initialize(TelemetryConfiguration.Active);
-    }
-```
-
-5. Enable K8s telemetry initializer in ConfigureService() method:
+4. Enable K8s telemetry initializer in ConfigureService() method:
 ```csharp
     public void ConfigureServices(IServiceCollection services)
     {
