@@ -13,7 +13,6 @@ The following nuget packages are the minimum to get application insights work wi
  PM> Install-Package Microsoft.ApplicationInsights.AspNetCore -Version 2.0.0
  PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta1 -Pre
 ```
-// TODO: Update the package version when it is published.
 Find the latest package on [nuget.org](https://www.nuget.org/packages/Microsoft.ApplicationInsights.DependencyCollector/).
 
 - Write code to configure application insights:
