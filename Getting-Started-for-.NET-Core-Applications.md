@@ -1,5 +1,5 @@
 This page is intend to be the Getting Started page for setting up application insights for **.NET Core application**. If you are interested in getting started with **ASP.NET Core Application**, please refer [Getting Started](https://github.com/Microsoft/ApplicationInsights-Kubernetes/wiki/Getting-Started).
-If you are not using Kubernetes but still want to make use of Application Insights with .NET Core application, refer [this wiki](https://github.com/Microsoft/ApplicationInsights-aspnetcore/wiki/Getting-Started-for-a-.NET-Core-console-application)
+If you are not using Kubernetes but still want to make use of Application Insights with .NET Core application, refer [this wiki](https://github.com/Microsoft/ApplicationInsights-aspnetcore/wiki/Getting-Started-for-a-.NET-Core-console-application).
 
 # Walkthrough
 ### Create Application Insights Resource
