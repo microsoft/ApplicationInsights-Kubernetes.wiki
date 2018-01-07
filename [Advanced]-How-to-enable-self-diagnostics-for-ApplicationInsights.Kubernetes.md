@@ -4,6 +4,18 @@ This is a draft page for how to enable logging for ApplicationInsights.Kubernete
 We understand ApplicationInsights.Kubernetes is far from perfect. Enabling self-diagnostics will help find issues easier. Please feel free to open [issues](https://github.com/Microsoft/ApplicationInsights-Kubernetes/issues) and we will be glad to look into them.
 
 To enable self-diagnostics, configure the console logging to the level of Debug while setting up the WebHost like this:
+In ASP.NET Core 2.0
+```csharp
+    using Microsoft.Extensions.Logging;
+    public static IWebHost BuildWebHost(string[] args) =>
+        WebHost.CreateDefaultBuilder(args)
+            // The following line adds a console output for logs >= LogLevel.Trace
+            .ConfigureLogging(builder => builder.AddConsole().SetMinimumLevel(LogLevel.Trace))
+            .UseStartup<Startup>()
+            .Build();
+```
+
+In ASP.NET Core 1.0
 ```csharp
     using Microsoft.Extensions.Logging;
     public class Program
@@ -13,7 +25,7 @@ To enable self-diagnostics, configure the console logging to the level of Debug 
             var host = new WebHostBuilder()
                 .UseKestrel()
                 .UseContentRoot(Directory.GetCurrentDirectory())
-                // The following line adds a console output for logs >= LogLevel.Debug
+                // The following line adds a console output for logs >= LogLevel.Trace
                 .ConfigureLogging(f => f.AddConsole(LogLevel.Trace))
                 .UseIISIntegration()
                 .UseStartup<Startup>()
