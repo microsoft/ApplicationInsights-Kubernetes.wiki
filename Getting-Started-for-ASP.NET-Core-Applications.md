@@ -46,7 +46,7 @@ using Microsoft.Extensions.DependencyInjection;
     }
 ```
 ### Build the container
-For example, build the container. Use the following Dockerfile as an example:
+Build the container using the following Dockerfile as an example:
 ```yaml
 # Use the standard Microsoft ASP.NET Core container
 FROM microsoft/aspnetcore
