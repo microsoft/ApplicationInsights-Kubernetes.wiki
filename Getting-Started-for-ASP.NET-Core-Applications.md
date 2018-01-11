@@ -11,26 +11,26 @@ _Image from: https://kubernetes.io/images/docs/user-guide/logging/logging-from-a
 _// The following instructions are subject to be changed._
 
 ### Goal
-Build an ASP.NET Core application that sends diagnostics data, including Kubernetes properties, to azure protal. The application will be containerized and hosted on Azure Container Service. The cluster in the Azure Container Service will be managed by Kubernetes.
+Build an ASP.NET Core application that sends diagnostics data, including Kubernetes properties, to the Azure Portal. The application will be containerized and hosted on Azure Container Service. The cluster in the Azure Container Service will be managed by Kubernetes.
 
 ### Build the application
-1. Follow [the instruction here](https://github.com/Microsoft/ApplicationInsights-aspnetcore/wiki/Getting-Started-with-Application-Insights-for-ASP.NET-Core) to create a ASP.NET Core application, with Application Insights enabled.
+1. Follow [the instruction here](https://github.com/Microsoft/ApplicationInsights-aspnetcore/wiki/Getting-Started-with-Application-Insights-for-ASP.NET-Core) to create an ASP.NET Core application, with Application Insights enabled.
 
-2. Add to nuget package: Microsoft.ApplicationInsights.DependencyCollector, you will need **2.4.0-beta1** or newer:
+2. Add to nuget package: Microsoft.ApplicationInsights.DependencyCollector, you will need **2.4.0** or newer:
 ```
-    PM> Install-Package Microsoft.ApplicationInsights.DependencyCollector -Version 2.4.0-beta1 -Pre
+    PM> Install-Package Microsoft.ApplicationInsights.DependencyCollector -Version 2.4.1
 ```
 Find the latest package on [nuget.org](https://www.nuget.org/packages/Microsoft.ApplicationInsights.DependencyCollector/).
 
 3. Add to nuget package: Microsoft.ApplicationInsights.AspNetCore.Kubernetes
 
 ```
-    PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta1 -Pre
+    PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta2 -Pre
 ```
 
-_Note: There apparently a bug in Visual Studio 2017 that you may need to close and then reopen the solution before intellisense works for the newly added nuget packages._
+_Note: There apparently a bug in Visual Studio 2017 that you may need to close and then reopen the solution before IntelliSense works for the newly added NuGet packages._
 
-And add a using to the namespace if it is not there yet:
+And add a `using` to the namespace if it is not there yet:
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
