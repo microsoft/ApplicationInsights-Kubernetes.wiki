@@ -1,4 +1,4 @@
-This page is intend to be the Getting Started page for setting up application insights for **.NET Core application**. If you are interested in getting started with **ASP.NET Core Application**, please refer [Getting Started](https://github.com/Microsoft/ApplicationInsights-Kubernetes/wiki/Getting-Started).
+This page is intended to be the Getting Started page for setting up application insights for **.NET Core application**. If you are interested in getting started with **ASP.NET Core Application**, please refer [Getting Started](https://github.com/Microsoft/ApplicationInsights-Kubernetes/wiki/Getting-Started).
 If you are not using Kubernetes but still want to make use of Application Insights with .NET Core application, refer [this wiki](https://github.com/Microsoft/ApplicationInsights-aspnetcore/wiki/Getting-Started-for-a-.NET-Core-console-application).
 
 # Walkthrough
@@ -12,13 +12,13 @@ The following nuget packages are the minimum to get application insights work wi
 
 ```
  PM> Install-Package Microsoft.ApplicationInsights.AspNetCore -Version 2.0.0
- PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta1 -Pre
+ PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta2 -Pre
 ```
 Find the latest package on [nuget.org](https://www.nuget.org/packages/Microsoft.ApplicationInsights.DependencyCollector/).
 
 - Write code to configure application insights:
 
-Use the following example code to setup the application insights and enable ApplicaitonInsights.Kubernetes. You can keep TelemetryConfiguration alive until the application finishes that you can get a telemetry client anywhere you want.
+Use the following example code to set up the application insights and enable ApplicaitonInsights.Kubernetes. You can keep TelemetryConfiguration alive until the application finishes that you can get a telemetry client anywhere you want.
 
 Notice that we are fetching the iKey from the environment variables that we need to set it later by Kubernetes deployment.
 
