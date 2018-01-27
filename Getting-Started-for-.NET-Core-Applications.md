@@ -12,9 +12,9 @@ The following nuget packages are the minimum to get application insights work wi
 
 ```
  PM> Install-Package Microsoft.ApplicationInsights.AspNetCore -Version 2.0.0
- PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta2 -Pre
+ PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta3 -Pre
 ```
-Find the latest package on [nuget.org](https://www.nuget.org/packages/Microsoft.ApplicationInsights.DependencyCollector/).
+Find the latest package on NuGet site for [AspNetCore](https://www.nuget.org/packages/Microsoft.ApplicationInsights.AspNetCore/) and [Microsoft.ApplicationInsights.Kubernetes](https://www.nuget.org/packages/Microsoft.ApplicationInsights.Kubernetes/).
 
 - Write code to configure application insights:
 
@@ -104,3 +104,5 @@ spec:
             value: 803abd4d-b27d-43f7-xxxx-whateverinyourkey
 ```
 Remember to set the environment variable of **AI_KEY** as needed.
+
+Please give it a try and feel free to open [issues](https://github.com/Microsoft/ApplicationInsights-Kubernetes/issues) for any questions!
