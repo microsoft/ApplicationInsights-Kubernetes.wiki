@@ -8,7 +8,7 @@ Install-Package Microsoft.ApplicationInsights.Kubernetes.HostingStartup -Version
 
 Simply set the following environment variable to enable ApplicationInsights.Kubernetes:
 ```
-ASPNETCORE_HOSTINGSTARTUPASSEMBLIES=Microsoft.ApplicationInsights.Kubernetes
+ASPNETCORE_HOSTINGSTARTUPASSEMBLIES=Microsoft.ApplicationInsights.Kubernetes.HostingStartup
 ```
 
 This is beneficial because in Kubernetes, it is very easy to set an environment variable. It could be in the Docker filer, it could be in the deployment yaml, etc. 
