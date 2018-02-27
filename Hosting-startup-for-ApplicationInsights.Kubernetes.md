@@ -13,6 +13,15 @@ ASPNETCORE_HOSTINGSTARTUPASSEMBLIES=Microsoft.ApplicationInsights.Kubernetes.Hos
 
 This is beneficial because in Kubernetes, it is very easy to set an environment variable. It could be in the Docker filer, it could be in the deployment yaml, etc. 
 
+Note: Steps are still needed to enable application insights. In ASP.NET Core 2.0 Web Application, a simple way to do that is calling **UseApplicationInsights()** in BuildWebHost method of Program.cs:
+```csharp
+        public static IWebHost BuildWebHost(string[] args) =>
+            WebHost.CreateDefaultBuilder(args)
+                .UseStartup<Startup>()
+                .UseApplicationInsights()
+                .Build();
+```
+And then set the application insights key with environment variable of APPINSIGHTS_INSTRUMENTATIONKEY.
 For example, in a deployment:
 ```yaml
 apiVersion: extensions/v1beta1
