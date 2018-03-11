@@ -89,7 +89,7 @@ spec:
           ports:
             - containerPort: 80
           env:
-          - name: AI_KEY
+          - name: APPINSIGHTS_INSTRUMENTATIONKEY
             value: 803abd4d-b27d-43f7-xxxx-whateverinyourkey
 ```
 
@@ -151,16 +151,11 @@ namespace Micrsooft.ApplicationInsights.Kubernetes.Example
         {
             // Add framework services.
             services.AddMvc();
+            
+            // Enable ApplicationInsights
+            services.AddApplicationInsightsTelemetry();
 
-            // Overwrite the iKey when provided
-            string iKeyOverwrite = Configuration["AI_KEY"];
-            if (!string.IsNullOrEmpty(iKeyOverwrite))
-            {
-                Configuration["ApplicationInsights:InstrumentationKey"] = iKeyOverwrite;
-            }
-
-            services.AddApplicationInsightsTelemetry(Configuration);
-
+            // Enable ApplicationInsights for Kubernetes
             services.EnableKubernetes();
         }
 
