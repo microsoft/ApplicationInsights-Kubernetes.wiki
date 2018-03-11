@@ -43,8 +43,6 @@ spec:
           env:
           - name: APPINSIGHTS_INSTRUMENTATIONKEY
             value: Your Application Insights Instrumentation Key
-          - name: AI_KEY
-            value: Your Application Insights Instrumentation Key
           - name: ASPNETCORE_HOSTINGSTARTUPASSEMBLIES
             value: Microsoft.ApplicationInsights.Kubernetes.HostingStartup
 ```
