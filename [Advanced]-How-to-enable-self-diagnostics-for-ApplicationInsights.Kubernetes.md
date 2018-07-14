@@ -5,39 +5,17 @@ We understand ApplicationInsights.Kubernetes is far from perfect. Enabling self-
 
 To enable self-diagnostics, configure the console logging to the level of Debug while setting up the WebHost like this:
 
-**In ASP.NET Core 2.0**
-```csharp
-    using Microsoft.Extensions.Logging;
-    public static IWebHost BuildWebHost(string[] args) =>
-        WebHost.CreateDefaultBuilder(args)
-            // The following line adds a console output for logs >= LogLevel.Trace
-            .ConfigureLogging(builder => builder.AddConsole().SetMinimumLevel(LogLevel.Trace))
-            .UseStartup<Startup>()
-            .Build();
-```
-
-**In ASP.NET Core 1.0**
-```csharp
-    using Microsoft.Extensions.Logging;
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            var host = new WebHostBuilder()
-                .UseKestrel()
-                .UseContentRoot(Directory.GetCurrentDirectory())
-                // The following line adds a console output for logs >= LogLevel.Trace
-                .ConfigureLogging(f => f.AddConsole(LogLevel.Trace))
-                .UseIISIntegration()
-                .UseStartup<Startup>()
-                .UseApplicationInsights()
-                .Build();
-
-            host.Run();
-        }
+Add the configuration to your appsettings.json - `"Microsoft.ApplicationInsights.Kubernetes": "Trace"`
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning",
+      "Microsoft.ApplicationInsights.Kubernetes": "Trace"
     }
+  }
+}
 ```
-
 When self-diagnostics is enabled, you will see logging being written into the pod logs. You may watch it in the Kubernetes Dashboard like it below:
 
 [[images/self-diag-01.png]]
@@ -83,10 +61,10 @@ logger?.LogError(Invariant($"Kubernetes info is not available within given time 
 As you can pretty much tell now, there's no magic happening. These are how the self-diagnostics is enabled for ApplicationInsights.Kubernetes.
 
 ### Caveats
-During the process of building up the self-diagnostics, there are several caveats we encountered. We put it down here, hoping it will help for trouble-shooting.
+During the process of building up the self-diagnostics, there are several caveats we encountered. We put it down here, hoping it will help for troubleshooting.
 * ILoggerFactory provider needs to be configured early
 
-There are 2 common places to configure providers for `ILoggerFactory`: In Main() method or in `Configure()` method of the `Startup` class. To have a complete logs for self-diagnostics, configure of the providers need to happen in Main() method. It would be too later otherwise.
+There are 2 common places to configure providers for `ILoggerFactory`: In Main() method or in `Configure()` method of the `Startup` class. To have complete logs for self-diagnostics, configure of the providers need to happen in Main() method. It would be too later otherwise.
 
 * Handle ILoggerFactory or ILogger is null within ApplicationInsights.Kubernetes
 
