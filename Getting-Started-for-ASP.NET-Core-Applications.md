@@ -6,9 +6,11 @@ We use the model from: [Exposing logs directly from the application](https://kub
 
 _Image from: https://kubernetes.io/images/docs/user-guide/logging/logging-from-application.png_
 
+## Recommended:
+Learn from the [latest examples](https://github.com/Microsoft/ApplicationInsights-Kubernetes/tree/develop/examples).
 
-# Walkthrough
 _// The following instructions are subject to be changed._
+# Walkthrough
 
 ### Goal
 Build an ASP.NET Core application that sends diagnostics data, including Kubernetes properties, to the Azure Portal. The application will be containerized and hosted on Azure Container Service. The cluster in the Azure Container Service will be managed by Kubernetes.
