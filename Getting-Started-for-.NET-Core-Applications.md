@@ -11,8 +11,8 @@ Please refer [Create an Application Insights resource](https://docs.microsoft.co
 The following nuget packages are the minimum to get application insights work with your .NET Core application:
 
 ```
- PM> Install-Package Microsoft.ApplicationInsights.AspNetCore -Version 2.0.0
- PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-beta3 -Pre
+ PM> Install-Package Microsoft.ApplicationInsights.AspNetCore
+ PM> Install-Package Microsoft.ApplicationInsights.Kubernetes -Version 1.0.0-*
 ```
 Find the latest package on NuGet site for [AspNetCore](https://www.nuget.org/packages/Microsoft.ApplicationInsights.AspNetCore/) and [Microsoft.ApplicationInsights.Kubernetes](https://www.nuget.org/packages/Microsoft.ApplicationInsights.Kubernetes/).
 
