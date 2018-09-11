@@ -3,7 +3,7 @@ In ASP.NET Core 2.0, a new feature of Hosting environments is introduced. It can
 In [ApplicationInsights.Kubernetes v1.0.0-beta5](https://github.com/Microsoft/ApplicationInsights-Kubernetes/releases/tag/1.0.0-beta5-2), we introduced the [NuGet Package](https://www.nuget.org/packages/Microsoft.ApplicationInsights.Kubernetes.HostingStartup/1.0.0-beta5), which implemented the IHostingStartup interface. Thus, once the following NuGet Package is added:
 
 ```
-Install-Package Microsoft.ApplicationInsights.Kubernetes.HostingStartup -Version 1.0.0-beta5
+Install-Package Microsoft.ApplicationInsights.Kubernetes.HostingStartup -Version 1.0.0-*
 ```
 
 Simply set the following environment variable to enable ApplicationInsights.Kubernetes:
