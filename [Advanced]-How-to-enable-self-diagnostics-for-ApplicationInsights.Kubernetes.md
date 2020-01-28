@@ -1,3 +1,5 @@
+[DEPRECATED] PLEASE REFER TO: [Self Diagnostics](https://github.com/microsoft/ApplicationInsights-Kubernetes/blob/develop/docs/SelfDiagnostics.MD) for updated document.
+
 This is a draft page for how to enable logging for ApplicationInsights.Kubernetes in ASP.NET Core application.
 
 # Enable self-diagnostics
