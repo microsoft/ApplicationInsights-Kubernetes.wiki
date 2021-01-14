@@ -1,0 +1,15 @@
+This page intends to index all the frequent asked questions (FAQs).
+
+* **Question: Why do I see calls to 10.0.0.1 in Application Map for all my applications?**
+  * Those are traffics for `Application Insights for Kubernetes` to get Kubernetes related information. Refer to [create a telemetry processor](https://docs.microsoft.com/en-us/azure/azure-monitor/app/api-filtering-sampling#create-a-telemetry-processor-c) if you prefer to hide the node. Refer to [221](https://github.com/microsoft/ApplicationInsights-Kubernetes/issues/221) for more details.
+
+
+* **Question: Is Azure Kubernetes Service (AKS) or Azure Container Service (ACS) supported?**
+  * Yes for both. See [122](https://github.com/microsoft/ApplicationInsights-Kubernetes/issues/122) for details.
+
+* **Question: I got 403 when querying master node**
+
+  * Check the [RBAC configuration](https://github.com/Microsoft/ApplicationInsights-Kubernetes/tree/develop/examples/BasicUsage_clr21_RBAC). Refer to [146](https://github.com/microsoft/ApplicationInsights-Kubernetes/issues/146) for more details.
+
+
+
