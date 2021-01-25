@@ -1,6 +1,6 @@
 # Description
 
-By default, `ApplicationInsights-Kubernetes` enriches all telemetry entries with Kubernetes info like the container name and so on. The format of the telemetry keys look like this:
+By default, `ApplicationInsights-Kubernetes` enriches all telemetry entries with Kubernetes info like the container name and so on. The format of the telemetry property names look like this:
 
 ```jsonc
 {
