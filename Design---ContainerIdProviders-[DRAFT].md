@@ -20,8 +20,15 @@ Here's how the fallback happens today:
 * Using info from `cgroupV1` has been working until `cgroupV2` becomes popular. And the container id is not easy to fetch any further.
 * `MountInfo` is a practical substitution to get container ids, the mount point vars by different container runtime, thus `containerd with mountinfo` or `dockerengine with mountinfo`.
 
-  With all those fallbacks, a compromise is that they all rely on implementations rather than abstractions.
+  With all those fallbacks, a **compromise** is that they all rely on implementations rather than abstractions. And implementations could change. It actually happened once for `cgroup v1` during the early ages. It is still expecting to happen until we have an abstraction to describe how to get container id with in a container.
 
-* What happens when all of the info are failed
+* What happens when all of the info are failed? Today, it will output a warning, and since there's no container id, logic to locate pod will not work, leading to no *enhance* of the telemetry.
 
-    * Warning info will be output to the log to remind the user, 
+* That could be mitigated by setting up the container id in the environment variable of `ContainerId`.
+
+### Implementing a container id provider
+
+[![](https://mermaid.ink/img/pako:eNqlVE1rwkAQ_SthT_1QaI8N4qFqxYNFUDwFypiMcTHZlclEtNb_3nVTaSKrSemewr43781HZg8i1BEKX4QJZFlfQkyQBsozZ9TTikEqpFE0Ib2VEZLX-Wq3vYHaStIqRcVzIAmLBB3cOpU3meArZBhdjb3F8B6MRFl8DByuGkVa996QdL65an0Vtr4FOn-ueDqSKVtdsOsz7OtwjTRQsQHHOlc8UkvdqM8Vd6dMJZWmRrb0erkGvT8D_X_U5RCppNHMpBhnjZTdDeeffCgIp9PpSMVISwix2_29flxonXgz2g-Rx_tCApWRuLsvSMeyR7PNKrm2MyapYhuoqRL4Dik6LG6Np1IOLIw2hFyu5mz3wUAx8knLYeGY2R8aNQHKylU7G1WzvmXSxeIVUPPlEi2RIqUgI_NK2jICwSs0vRW--YyA1oFoFfcp7Ga446n8tOjLkz2BOhqRfBMB4yCSrEn4S0gybAnIWU_3KhQ-U45n0s8z_MM6fgOfNPdJ)](https://mermaid.live/edit#pako:eNqlVE1rwkAQ_SthT_1QaI8N4qFqxYNFUDwFypiMcTHZlclEtNb_3nVTaSKrSemewr43781HZg8i1BEKX4QJZFlfQkyQBsozZ9TTikEqpFE0Ib2VEZLX-Wq3vYHaStIqRcVzIAmLBB3cOpU3meArZBhdjb3F8B6MRFl8DByuGkVa996QdL65an0Vtr4FOn-ueDqSKVtdsOsz7OtwjTRQsQHHOlc8UkvdqM8Vd6dMJZWmRrb0erkGvT8D_X_U5RCppNHMpBhnjZTdDeeffCgIp9PpSMVISwix2_29flxonXgz2g-Rx_tCApWRuLsvSMeyR7PNKrm2MyapYhuoqRL4Dik6LG6Np1IOLIw2hFyu5mz3wUAx8knLYeGY2R8aNQHKylU7G1WzvmXSxeIVUPPlEi2RIqUgI_NK2jICwSs0vRW--YyA1oFoFfcp7Ga446n8tOjLkz2BOhqRfBMB4yCSrEn4S0gybAnIWU_3KhQ-U45n0s8z_MM6fgOfNPdJ)
+
+* Every class that implements IContainerIdProvider owns a way to provide the container id;
+* File-based container id is an abstraction of the providers that get the info from a file, and composes a parser (matcher) to extract the container id from the content of the file.
