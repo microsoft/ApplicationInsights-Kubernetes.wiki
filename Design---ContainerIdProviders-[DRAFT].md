@@ -32,3 +32,11 @@ Here's how the fallback happens today:
 
 * Every class that implements IContainerIdProvider owns a way to provide the container id;
 * File-based container id is an abstraction of the providers that get the info from a file, and composes a parser (matcher) to extract the container id from the content of the file.
+
+### Contribution guideline
+
+It is appreciated you considering contribute to `IContainerIdProvider`. Pick the right extension point saves you time and keeps the code consistent, and it boils down where the container id is fetched and how is it fetched.
+
+* If it comes from a file (like `/proc/self/cgroup` or `/proc/self/mountinfo`), inherit `FileBasedContainerIdProvider`; For testability, when possible, use the provider class as the composer of `IContainerIdMatcher`, and put the logic to identify container id in the matcher - so that the matcher could be easily tested.
+
+* If it comes from somewhere else, an environemnt variable for example, implement `IContainerIdProvider`. It is recommended to having it compose a mather/parser unless it is very straightforward.
