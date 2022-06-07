@@ -9,3 +9,4 @@ Welcome to the ApplicationInsights-Kubernetes wiki!
 
 ### For contributers:
 - [Development Guide](../wiki/Development-Guide)
+- [ContainerIdProvider Design Spec](../wiki/Design-for-ContainerIdProviders)
