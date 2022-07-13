@@ -1,5 +1,3 @@
-# Container id is optional when pod name is provided
-
 Status: DRAFT
 
 Both container id and pod name are useful to telemetry. Due to technical reasons, container id is considered optional when [pod name is provided](#Provide-pod-name).
