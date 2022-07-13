@@ -53,6 +53,8 @@ Assuming Pod name is provided and there are more than 1 containers inside the po
 
 ## Provide pod name
 
+Comparing to getting `containerId`, getting pod name is easier. It is automatically set and supports overwritten.
+
 * According to [container information](https://kubernetes.io/docs/concepts/containers/container-environment/#container-information), pod name will be set on environment variable of `$HOSTNAME`, and that will be intercept by `ApplicationInsights.Kubernetes`.
 
     > The hostname of a Container is the name of the Pod in which the Container is running. It is available through the hostname command or the gethostname function call in libc.
