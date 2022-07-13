@@ -75,3 +75,9 @@ Comparing to getting `containerId`, getting pod name is easier. It is automatica
         ```
 
 * When container id exists while no pod name is provided by the ways described before, it will be queried automatically by going over all available pods in the namespace, and match the first one with the container id.
+
+## Algorithm
+
+Based on the description, here's a overview of the algorithm for locating pod name:
+
+[![](https://mermaid.ink/img/pako:eNp9klFvgjAUhf9K0-wRk72Ohy0qCGQZuoEPCxjT0Ks0s60rJdGB_32llcztYfepufc75_Sm7XAlKWAf7xU51igPSoFMTYvXFtQZkcMBHSVFgnBoNmgyeUQOmBURaLRTkqO76WqVpFkSxXm2fV7Pwrc0zMNsu1oG23T6EjrZvONEV7V1s7LPIeDp4uzmlunfexQU6waQrmEgNzfTPu1ReJMaL7Pc2jsmtA6Lf1MWPym_GsY5ui48Lovahok9mkuhCROgkvEukZXE3UK2glpcQSUVHTPivxlOkBSptDQTO-khDYozQYl2q4KoiaiAg9AmBnuYmzlh1LxLN7iU2FAcSuybIyXqo8Se63NyyuGkM_Zlpw_3tkpxMSbtcQgIKdNSYX9HDg14mLRaZmdRYV-rFkYoYMR8AH6lLt_x-qdi)](https://mermaid.live/edit#pako:eNp9klFvgjAUhf9K0-wRk72Ohy0qCGQZuoEPCxjT0Ks0s60rJdGB_32llcztYfepufc75_Sm7XAlKWAf7xU51igPSoFMTYvXFtQZkcMBHSVFgnBoNmgyeUQOmBURaLRTkqO76WqVpFkSxXm2fV7Pwrc0zMNsu1oG23T6EjrZvONEV7V1s7LPIeDp4uzmlunfexQU6waQrmEgNzfTPu1ReJMaL7Pc2jsmtA6Lf1MWPym_GsY5ui48Lovahok9mkuhCROgkvEukZXE3UK2glpcQSUVHTPivxlOkBSptDQTO-khDYozQYl2q4KoiaiAg9AmBnuYmzlh1LxLN7iU2FAcSuybIyXqo8Se63NyyuGkM_Zlpw_3tkpxMSbtcQgIKdNSYX9HDg14mLRaZmdRYV-rFkYoYMR8AH6lLt_x-qdi)
