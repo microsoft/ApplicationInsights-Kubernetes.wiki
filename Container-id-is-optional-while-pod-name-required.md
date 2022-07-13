@@ -13,7 +13,7 @@ For end user, use the following table to quickly check whether manual configurat
 | Single Container Pod   | No manual settings needed. | No manual settings needed.                                                                                                                       |
 | Multiple Container Pod | No manual settings needed. | When no manual settings: Container id missing from telemetry. User could choose to set environment variable of `ContainerId` for full telemetry. |
 
-This post is intended to explain why.
+In general, no manual configuration is required. But for multiple Windows container pod, setting up the container id manually will bring the experience on par with other cases. And this page will explain why.
 
 ## Use case analysis
 
