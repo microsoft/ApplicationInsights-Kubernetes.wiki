@@ -1,10 +1,10 @@
 Status: DRAFT
 
-Both container id and pod name are useful to telemetry. Due to technical reasons, container id is considered optional when [pod name is provided](#Provide-pod-name).
+Both container id and pod name are useful telemetry payloads. Due to technical reasons, container id is considered optional but [pod name is required](#Provide-pod-name).
 
-They could be both detected automatically, except in case of **windows based** **multi-container** pod. See the table below for a quick reference.
+They could be both detected automatically in most cases, except in case of **windows based** **multi-container** pod. See the table below for a quick reference.
 
-This post explains why we consider container id optional and why pod name is required from development perspective. But before we dive in, here is an overall goal:
+This post explains why we consider container id optional while pod name required from development perspective. But before we dive in, here is an overall goal:
 
 ## Goal for the user experience
 
@@ -15,7 +15,7 @@ For end user, use the following table to quickly check whether manual configurat
 | Single Container Pod   | No manual settings needed. | No manual settings needed.                                                                                                                       |
 | Multiple Container Pod | No manual settings needed. | When no manual settings: Container id missing from telemetry. User could choose to set environment variable of `ContainerId` for full telemetry. |
 
-Again, in general, no manual configuration is required. But for multiple Windows container pod, setting up the container id manually will bring the experience on par with other cases. And this page will explain why.
+Again, in general, no manual configuration is required. But for Windows-based-multiple-container pod, setup the container id manually will bring the experience on par with other cases. And this page will explain why.
 
 ## Why container id is optional while pod name is required
 
