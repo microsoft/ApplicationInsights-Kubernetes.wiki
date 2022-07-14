@@ -2,7 +2,9 @@ Status: DRAFT
 
 Both container id and pod name are useful to telemetry. Due to technical reasons, container id is considered optional when [pod name is provided](#Provide-pod-name).
 
-This post explains why we consider container id optional when pod name is provided in `ApplicationInsights.Kubernetes`.
+They could be both detected automatically, except in case of **windows based** **multi-container** pod. See the table below for a quick reference.
+
+This post explains why we consider container id optional and why pod name is required from development perspective. But before we dive in, here is an overall goal:
 
 ## Goal for the user experience
 
@@ -13,7 +15,17 @@ For end user, use the following table to quickly check whether manual configurat
 | Single Container Pod   | No manual settings needed. | No manual settings needed.                                                                                                                       |
 | Multiple Container Pod | No manual settings needed. | When no manual settings: Container id missing from telemetry. User could choose to set environment variable of `ContainerId` for full telemetry. |
 
-In general, no manual configuration is required. But for multiple Windows container pod, setting up the container id manually will bring the experience on par with other cases. And this page will explain why.
+Again, in general, no manual configuration is required. But for multiple Windows container pod, setting up the container id manually will bring the experience on par with other cases. And this page will explain why.
+
+## Why container id is optional while pod name is required
+
+* With container id, pod name can be queried. However, container id is not easy to detect for application running inside windows container.
+    * Refer to [Design for ContainerIdProviders](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/Design-for-ContainerIdProviders) for more details.
+* Pod name is easier to fetch. It is the key to figure out other K8s related info like a `ReplicaSet` or the `Deployment`.
+
+So, the mindset is that when pod name is detected or provided manually, container id will be inferred by the best effort. And in case of container id can't be determined, leave it out of the telemetry without breaking the working process.
+
+To reach the goal of optional container id, let's break down how is container id used today:
 
 ## Use case analysis
 
@@ -29,27 +41,18 @@ In general, no manual configuration is required. But for multiple Windows contai
 
     Pod name by itself is useful in telemetry, and it is also used to find out other information like `Deployment`, `ReplicaSet`, `Node` and so on. Pod Name could also be used to find out the container id when there's only 1 container inside the pod.
 
-All in all, with container id, pod name could always be fetched automatically; With pod name, for single container pod, container id could be found. Otherwise, container id would be missing from telemetry.
-
-## Why is container id considered optional
-
-* The primary consideration for container id to be optional is tech limits. It is a compromise. It is less on the Linux side than on Windows today.
-
-    * To get the container id automatically on Linux, it is a challenge but it is reachable. Refer to [Design for ContainerIdProviders](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/Design-for-ContainerIdProviders) for more details.
-    * There is NO way to get the container id inside a Windows container.
-
-* An exception: when it is single container pod, once pod is determined, the container id will be decided.
-
 ## How does it work when container id wasn't supplied
 
-Assuming Pod name is provided and there are more than 1 containers inside the pod:
+Assuming Pod name is provided:
 
-* For telemetry: properties will be left out when container id is not there.
-* For container status, it will wait until any one of the containers ready before continuing.
+* Easy case first, when there is only 1 container inside the pod, that container id will be used.
 
-## Manually setup container id
+* Now, there are more than 1 containers inside the pod:
 
-* In case of container id really needed for telemetry, it is possible to set an environment variable of `ContainerId` to provide the value. Again, refer to [Design for ContainerIdProviders](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/Design-for-ContainerIdProviders) for more details.
+    * For telemetry: properties will be left out when container id is not there.
+    * For container status, it will wait until any one of the containers ready before continuing.
+
+That means under the assumption that pod name is there, it will always work. How to get the pod name?
 
 ## Provide pod name
 
@@ -74,7 +77,13 @@ Comparing to getting `containerId`, getting pod name is easier. It is automatica
         ...
         ```
 
-* When container id exists while no pod name is provided by the ways described before, it will be queried automatically by going over all available pods in the namespace, and match the first one with the container id.
+* As a alternative, given container id exists, while no pod name is provided by the ways described above (or the provided value doesn't match what is returned by the cluster), it will be queried automatically by going over all available pods in the namespace, and match the first one with the container id.
+
+So, manually providing a correct container id will fulfill the workflow as well. Here's how to provide the container id manually:
+
+## Manually setup container id
+
+* In case of container id really needed for telemetry, it is possible to set an environment variable of `ContainerId` to provide the value. Again, refer to [Design for ContainerIdProviders](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/Design-for-ContainerIdProviders) for more details.
 
 ## Algorithm
 
