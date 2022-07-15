@@ -1,5 +1,3 @@
-Status: DRAFT
-
 Both container id and pod name are useful telemetry payloads. Due to technical reasons, container id is considered optional but [pod name is required](#Provide-pod-name).
 
 They could be both detected automatically in most cases, except in case of **windows based** **multi-container** pod. See the table below for a quick reference.
