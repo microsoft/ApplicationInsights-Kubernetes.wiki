@@ -2,6 +2,7 @@ This page intends to index all the frequently asked questions (FAQs).
 
 * **Question: There are a few initial telemetry objects missing the cluster information, is it intended?**
     * Yes. By design, it is a trade-off for quality data. Some application insights events, for example, the ones during the hoster building (web host or generic host) or before the container was ready, would have no cluster info enriched. Events after that should have the cluster info attached.
+    * Credit: this question was initially raised in [#331](https://github.com/microsoft/ApplicationInsights-Kubernetes/issues/331).
 
 
 * **Question: Why do I see calls to 10.0.0.1 in Application Map for all my applications?**
