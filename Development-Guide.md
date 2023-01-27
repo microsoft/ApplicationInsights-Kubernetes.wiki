@@ -1,42 +1,60 @@
-This page is intend to help you setup the development environment and reveal the processes for contribution.
+This page is intended to help you set up the development environment and reveal the processes for contribution.
 
 ## Developing
 ### Prerequisite
-* [Visual Studio 2017](https://www.visualstudio.com/downloads/) (Recommended)
+* [Visual Studio Code](https://code.visualstudio.com/Download), or
+* [Visual Studio](https://www.visualstudio.com/downloads/)
+
 
 ### Build
-Firstly, please check your .NET Core CLI version by running:
+Firstly, please check your .NET SDK version by running:
 
-    dotnet --version
+```
+dotnet --version
+```
 
-And the expected version is: 1.0.1
+You will need `6.0.x` or a higher version.
 
-Then, restore the nuget packages when necessary under the root folder of the repository:
+_Tips: Use dotnet --info_ to list all .NET SDK installed on the machine.
 
-    dotnet restore
+Then, restore the NuGet packages when necessary under the root folder of the repository:
+
+```shell
+dotnet restore
+```
 
 Build the product:
 
-    dotnet build
+```shell
+dotnet build
+```
 
 ### Test
 We use [xUnit](https://xunit.github.io/) and [Moq](https://github.com/Moq/moq4/wiki/Quickstart) for our unit tests. To run unit tests:
 
-    dotnet test tests\UnitTests\UnitTests.csproj
-
+```shell
+dotnet test tests\UnitTests\UnitTests.csproj
+```
 
 ### Code-Conventions
-We use C# and please follow the coding conventions here: [C# Coding Conventions](https://msdn.microsoft.com/en-us/library/ff926074.aspx). When there is special conventions, we will post it here.
+We use C# and please follow the coding conventions here: [C# Coding Conventions](https://msdn.microsoft.com/en-us/library/ff926074.aspx). When there are special conventions, we will post them here.
 
 ### Branches
 * The default branch is 'develop'. Please submit all pull requests for new features to this branch.
-* For new features, create branch like feature/<feature-name>, for example:
 
-    
-        feature/better-readme
+* For new features, create a feature branch like `feature/<feature-name>`, for example:
 
-* For bug fixes, create branch like bug/<issue-number>, for exmaple, if the issue to track the bug is #100:
-        
-        bug/100
+```
+feature/better-readme
+```   
+* For bug fixes, create a branch like `bug/<issue-number>`, for example, if the issue to track the bug is #100:
 
-* Once the features are integrated and ready to release, it will be merged back to master. All releases will be shipped out of master branch. The specific commit will be tagged for releases.
+```shell
+bug/100
+```
+
+* Once the features are integrated and ready to release, they will be merged back into `main`. All releases will be shipped out of the main branch. The specific commit will be tagged for releases.
+
+### Continuous Integration
+
+* There's a simple GitHub action used as a pre-condition for finishing PR. Find out more details [here](https://github.com/microsoft/ApplicationInsights-Kubernetes/actions).
