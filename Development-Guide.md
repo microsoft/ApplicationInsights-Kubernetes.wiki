@@ -6,6 +6,12 @@ This page is intended to help you set up the development environment and reveal 
 * [Visual Studio](https://www.visualstudio.com/downloads/)
 
 
+### Fork this repository
+
+Use the `Fork` button in the right upper corner to have your fork of this repository.
+
+_Note: pushing branches into this repository is not supported. Please PR from your fork._
+
 ### Build
 Firstly, please check your .NET SDK version by running:
 
