@@ -1,5 +1,5 @@
 Welcome to the ApplicationInsights-Kubernetes wiki!
-### For users:
+## For users
 - [Getting Started for ASP.NET Core Applications](../wiki/Getting-Started-for-ASP.NET-Core-Applications)
 - [Getting Started for .NET Core Applications](../wiki/Getting-Started-for-.NET-Core-Applications)
 - [Hosting startup for ApplicationInsights.Kubernetes](../wiki/Hosting-startup-for-ApplicationInsights.Kubernetes)
@@ -10,7 +10,7 @@ Welcome to the ApplicationInsights-Kubernetes wiki!
 - [[Advanced] How to Customize Telemetry Property Names](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/How-to-Customize-Telemetry-Property-Names)
 - [FAQ](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/FAQ)
 
-### For contributers:
+## For contributers
 - [Development Guide](../wiki/Development-Guide)
 - [ContainerIdProvider Design Spec](../wiki/Design-for-ContainerIdProviders)
 - [PodNameProvider Design Spec](../wiki/Design:-Container-id-is-optional-while-pod-name-required)
