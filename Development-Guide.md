@@ -2,7 +2,7 @@ This page is intended to help you set up the development environment and reveal 
 
 ## Developing
 ### Prerequisite
-* [Visual Studio Code](https://code.visualstudio.com/Download), or
+* [Visual Studio Code](https://code.visualstudio.com/Download), (Recommended) or
 * [Visual Studio](https://www.visualstudio.com/downloads/)
 
 
@@ -23,7 +23,7 @@ You will need `6.0.x` or a higher version.
 
 _Tips: Use dotnet --info_ to list all .NET SDK installed on the machine.
 
-Then, restore the NuGet packages when necessary under the root folder of the repository:
+Then, restore the NuGet packages when necessary, under the root folder:
 
 ```shell
 dotnet restore
