@@ -16,5 +16,6 @@ This page intends to index all the frequently asked questions (FAQs).
 
   * Check the [RBAC configuration](https://github.com/Microsoft/ApplicationInsights-Kubernetes/tree/develop/examples/BasicUsage_clr21_RBAC). Refer to [146](https://github.com/microsoft/ApplicationInsights-Kubernetes/issues/146) for more details.
 
-
+* **Question: container id detection fails, the telemetry doesn't have container id, container name, or cloud_Rolename, what can I do?**
+  * For `6.1.1-beta2` or above, it is supported for the user to provide container name manually. For more details, check [How to provide container name manually](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/How-to-provide-container-name-for-telemetry) out.
 
