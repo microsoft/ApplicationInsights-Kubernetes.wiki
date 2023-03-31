@@ -9,6 +9,7 @@ Welcome to the ApplicationInsights-Kubernetes wiki!
 - [[Important] Configure RBAC permissions](https://github.com/microsoft/ApplicationInsights-Kubernetes/blob/develop/docs/configure-rbac-permissions.md)
 - [[Advanced] Enabling self-diagnostics for ApplicationInsights.Kubernetes](../wiki/%5BAdvanced%5D-How-to-enable-self-diagnostics-for-ApplicationInsights.Kubernetes)
 - [[Advanced] How to Customize Telemetry Property Names](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/How-to-Customize-Telemetry-Property-Names)
+- [How to provide container name manually](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/How-to-provide-container-name-for-telemetry)
 - [FAQ](https://github.com/microsoft/ApplicationInsights-Kubernetes/wiki/FAQ)
 
 ## For contributers
